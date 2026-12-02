@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Free Windows builds of open-source tools (unofficial)</title>
+<meta name="description" content="Open-source programs that have no official Windows download, packaged to unzip and run: mat2 (metadata cleaner) and ffsubsync (subtitle sync). Unofficial builds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #fbfaf7; --card: #ffffff; --text: #1c1b19; --muted: #5a5750; --line: #dedbd3;
+  --accent: #0b5cad; --accent-text: #ffffff; --chip: #eef3fa; --warn-bg: #fff6df; --warn-line: #e6c35c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a; --card: #1c1f25; --text: #ecebe8; --muted: #a9a79f; --line: #343842;
+    --accent: #8ab8ff; --accent-text: #0b1b33; --chip: #23304a; --warn-bg: #2b2412; --warn-line: #7a6320;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.1rem; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--card); padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: .5rem; top: .5rem; }
+header { padding: 2.6rem 0 1.2rem; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.15; margin: 0 0 .6rem; }
+h2 { font-size: 1.35rem; margin: 0 0 .4rem; line-height: 1.25; }
+h3 { font-size: 1.05rem; margin: 1.2rem 0 .3rem; }
+.lead { font-size: 1.15rem; max-width: 42rem; margin: 0 0 1rem; color: var(--muted); }
+.notice { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: .6rem; padding: .8rem 1rem; max-width: 46rem; }
+.notice p { margin: 0; }
+.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); margin: 1.4rem 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: .8rem; padding: 1.3rem; display: flex; flex-direction: column; }
+.card p { margin: .3rem 0; }
+.chip { display: inline-block; font-size: .8rem; background: var(--chip); border-radius: 99px; padding: .1rem .6rem; margin-left: .4rem; vertical-align: middle; font-weight: 600; }
+.tag { color: var(--muted); margin: 0 0 .5rem; font-size: .95rem; }
+.download { margin: 1rem 0 .4rem; padding: .9rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 700; padding: .7rem 1.1rem; border-radius: .55rem; }
+.btn:hover { filter: brightness(1.08); }
+.small { font-size: .92rem; color: var(--muted); }
+code { font: .88rem ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; word-break: break-all; background: var(--chip); padding: .08rem .3rem; border-radius: .3rem; }
+.hash { display: block; margin: .3rem 0; padding: .4rem .5rem; }
+button.copy { font: inherit; font-size: .85rem; margin-left: .4rem; padding: .15rem .6rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--card); color: var(--text); cursor: pointer; }
+ul.tight { margin: .3rem 0 .3rem 1.1rem; padding: 0; }
+ul.tight li { margin: .2rem 0; }
+.links { margin-top: auto; padding-top: .9rem; font-size: .95rem; }
+.links a { margin-right: 1rem; white-space: nowrap; }
+details { border: 1px solid var(--line); border-radius: .6rem; background: var(--card); margin: .6rem 0; }
+details > summary { cursor: pointer; padding: .7rem 1rem; font-weight: 600; }
+details > div { padding: 0 1rem .8rem; }
+section { margin: 2rem 0; }
+ol.steps { padding-left: 1.2rem; } ol.steps li { margin: .5rem 0; }
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.5rem 0 3rem; color: var(--muted); font-size: .92rem; }
+@media (max-width: 560px) { .btn { display: block; text-align: center; } .card { padding: 1.05rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#tools">Skip to the downloads</a>
+
+<header>
+  <div class="wrap">
+    <h1>Free Windows builds of open-source tools</h1>
+    <p class="lead">Useful open-source programs that have no official Windows download, packaged so you can unzip and run them. No installer, no account, no ads.</p>
+    <div class="notice" role="note">
+      <p><strong>Unofficial builds.</strong> They are made by an independent volunteer, not by the projects that wrote the programs, and are not endorsed by them. They are <strong>beta</strong> versions: please read what was tested before you rely on one.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section id="tools" aria-label="Downloads">
+    <div class="grid">
+
+      <article class="card" data-repo="mat2-windows">
+        <h2>mat2 <span class="chip">Beta</span></h2>
+        <p class="tag">Metadata cleaner</p>
+        <p>Removes hidden data from files before you share them: author names, edit history, GPS location, camera details. Works on images, Office documents, PDFs and more.</p>
+        <div class="download" data-download aria-live="polite">
+          <p class="small">Loading the latest version&hellip;</p>
+          <p><a class="btn" href="https://github.com/FrancisOtieno-Hub/mat2-windows/releases">Go to the downloads on GitHub</a></p>
+        </div>
+        <p><strong>Quick start:</strong> unzip and double-click <code>Start-mat2-window.cmd</code>. Drag your files onto the window (or click &ldquo;Add files&hellip;&rdquo;), read the hidden data found in each file, click &ldquo;Clean files&rdquo;, and compare with what is left in the cleaned copy. The copy is saved next to each original (or in a folder you choose); the original is never changed. Without the window: drag files onto <code>Clean-files-with-mat2.cmd</code>.</p>
+        <details>
+          <summary>What was tested</summary>
+          <div>
+            <p>Cleaned and re-checked on Windows: <strong>JPG, DOCX, PDF, XLSX, PPTX</strong>. The cleaned Office files opened normally in Word, Excel and PowerPoint.</p>
+            <p>Not tested yet: EPUB, ODT/ODS/ODP, ZIP, audio files, PNG/GIF/TIFF/WebP, HTML/SVG. Video is not supported.</p>
+            <p>The drag-and-drop window was tried by hand on one Windows PC (adding and dropping files, cleaning, the before and after view). Please report problems.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Good to know</summary>
+          <div>
+            <p>Always read the &ldquo;After&rdquo; text in the window (or run <code>mat2.cmd --show FILE</code>) before you share a cleaned file. No tool can promise anonymity: mat2 removes the metadata it knows about.</p>
+          </div>
+        </details>
+        <p class="links">
+          <a href="https://github.com/jvoisin/mat2">Original project</a>
+          <a href="https://github.com/FrancisOtieno-Hub/mat2-windows">Build recipe</a>
+          <a href="https://github.com/FrancisOtieno-Hub/mat2-windows/issues">Report a problem</a>
+        </p>
+      </article>
+
+      <article class="card" data-repo="ffsubsync-windows">
+        <h2>ffsubsync <span class="chip">Beta</span></h2>
+        <p class="tag">Fix out-of-sync subtitles</p>
+        <p>Subtitles show too early or too late? ffsubsync listens to the speech in the video and shifts the subtitle file to match. Give it the video and the subtitle file; you get a corrected copy.</p>
+        <div class="download" data-download aria-live="polite">
+          <p class="small">Loading the latest version&hellip;</p>
+          <p><a class="btn" href="https://github.com/FrancisOtieno-Hub/ffsubsync-windows/releases">Go to the downloads on GitHub</a></p>
+        </div>
+        <p><strong>Quick start:</strong> unzip, double-click <code>ffsubsync-window.exe</code>, drag your video and your subtitle file onto it, and click <em>Sync subtitles</em>. The result is saved next to the subtitles as <code>NAME.synced.srt</code>; your files are never changed.</p>
+        <details>
+          <summary>What was tested</summary>
+          <div>
+            <p>Every build is tested automatically on Windows by syncing speech samples in three formats (WAV, MKV, AVI) with subtitles 3.5 seconds late; the program finds the shift again. The window was also tried by hand on a Windows PC: dropping files, naming of results, cancelling.</p>
+            <p>Not tested yet: a wide range of real films and subtitle files, rare audio formats, very long videos.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Good to know</summary>
+          <div>
+            <ul class="tight">
+              <li>It fixes a plain time shift well. Other problems (a different frame rate, scenes cut out) may need extra options; see <code>ffsubsync.exe --help</code>.</li>
+              <li>It includes a small, trimmed version of FFmpeg. Common formats work; a rare audio format may give a &ldquo;decoder not found&rdquo; message. Web addresses cannot be used as the video.</li>
+              <li>Check the result in your video player before relying on it.</li>
+            </ul>
+          </div>
+        </details>
+        <p class="links">
+          <a href="https://github.com/smacke/ffsubsync">Original project</a>
+          <a href="https://github.com/FrancisOtieno-Hub/ffsubsync-windows">Build recipe</a>
+          <a href="https://github.com/FrancisOtieno-Hub/ffsubsync-windows/issues">Report a problem</a>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How to use a download</h2>
+    <ol class="steps">
+      <li><strong>Download</strong> the zip from the card above. Needs 64-bit Windows 10 or 11.</li>
+      <li><strong>Check it (recommended).</strong> Open PowerShell in the folder with the zip and run the <code>Get-FileHash</code> command shown under the download button. The result must match the SHA-256 shown there. This tells you the file is the one the build produced and was not damaged on the way.</li>
+      <li><strong>Unzip it.</strong> Right-click the zip and choose <em>Extract All</em>. Do not run programs from inside the zip.</li>
+      <li><strong>Run it</strong> as described in the quick start on the card. Each download also contains a <code>README.txt</code>.</li>
+    </ol>
+  </section>
+
+  <section id="safety" aria-labelledby="safety-h">
+    <h2 id="safety-h">Windows warnings, and how these are built</h2>
+    <details>
+      <summary>Windows says &ldquo;Windows protected your PC&rdquo; (SmartScreen)</summary>
+      <div>
+        <p>The files are not code-signed. Signing certificates cost money and this is a volunteer project, so Windows treats the programs as unknown. Click <em>More info</em>, then <em>Run anyway</em>, but only after you have checked the SHA-256 as described above.</p>
+      </div>
+    </details>
+    <details>
+      <summary>My antivirus flags a file</summary>
+      <div>
+        <p>Some antivirus programs flag programs that were packed from Python, even harmless ones. This can be a false alarm, but I cannot promise it is. If you are unsure, do not run it: you can read the build recipe and the public build log, or build the program yourself from the source.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Who builds these, and from what?</summary>
+      <div>
+        <p>Each program is built automatically on GitHub&rsquo;s servers from a public recipe (the &ldquo;Build recipe&rdquo; links above). The build log of every release is public. The recipe pins the exact versions of everything that goes in, and says which small fixes were added to make the program work on Windows.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="licences" aria-labelledby="licences-h">
+    <h2 id="licences-h">Licences and source code</h2>
+    <p>These are free programs. Each keeps its own licence: mat2 is LGPL-3.0-or-later, ffsubsync is MIT, and the downloads contain other open-source parts (such as Python, FFmpeg and libraries) under their own licences. The licence texts are inside each download. Where a licence asks for it, the matching source code is published as the &ldquo;sources&rdquo; file next to each download.</p>
+  </section>
+
+  <section id="more" aria-labelledby="more-h">
+    <h2 id="more-h">Problems and requests</h2>
+    <p>Something does not work, or you know a good open-source tool that has no Windows version? Use the &ldquo;Report a problem&rdquo; link on a card, or <a href="https://github.com/FrancisOtieno-Hub/windows-tools/issues">open an issue for this site</a>. You need a free GitHub account. I cannot promise to build every request.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Not affiliated with the mat2, ffsubsync or FFmpeg projects; the names belong to their owners. FFmpeg is a trademark of Fabrice Bellard. These builds are provided without warranty.</p>
+    <p>This page has no cookies and no analytics. When you open it, your browser asks GitHub for the latest release information (api.github.com), and the downloads come from GitHub, which can see those requests.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var OWNER = "FrancisOtieno-Hub";
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function safeLink(url, repo) {          // only accept this owner's GitHub release/page links
+    try {
+      var u = new URL(url);
+      var prefix = "/" + OWNER + "/" + repo + "/";
+      if (u.protocol === "https:" && u.hostname === "github.com" && u.pathname.indexOf(prefix) === 0) return u.href;
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+  function size(bytes) {
+    var mb = bytes / 1048576;
+    return mb >= 1000 ? (mb / 1024).toFixed(1) + " GB" : mb >= 100 ? Math.round(mb) + " MB" : mb.toFixed(1) + " MB";
+  }
+  function date(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? "" : d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+  }
+  function hashOf(asset, release) {       // GitHub's own digest first, else the table in the release notes
+    if (asset.digest && /^sha256:[0-9a-f]{64}$/i.test(asset.digest)) return asset.digest.slice(7).toLowerCase();
+    var re = /\|\s*`([^`|]+)`\s*\|[^|\n]*\|\s*`([0-9a-f]{64})`/gi, m;
+    while ((m = re.exec(release.body || ""))) { if (m[1] === asset.name) return m[2].toLowerCase(); }
+    return null;
+  }
+  function fallback(box, repo, message) {
+    box.textContent = "";
+    box.appendChild(el("p", "small", message));
+    var p = el("p");
+    var a = el("a", "btn", "Go to the downloads on GitHub");
+    a.href = "https://github.com/" + OWNER + "/" + repo + "/releases";
+    p.appendChild(a);
+    box.appendChild(p);
+  }
+  function render(box, repo, release) {
+    var main = null, sources = null;
+    release.assets.forEach(function (a) {
+      if (/-sources\.zip$/i.test(a.name)) sources = sources || a;
+      else if (/\.zip$/i.test(a.name)) main = main || a;
+    });
+    var url = safeLink(main.browser_download_url, repo);
+    if (!url) return fallback(box, repo, "Could not read the download link.");
+    box.textContent = "";
+    var beta = release.prerelease || /-/.test(release.tag_name);
+    box.appendChild(el("p", "small", "Latest version: " + release.tag_name + (beta ? " (beta)" : "") +
+      (release.published_at ? " \u00b7 " + date(release.published_at) : "")));
+    var p = el("p");
+    var btn = el("a", "btn", "Download for Windows (zip, " + size(main.size) + ")");
+    btn.href = url;
+    p.appendChild(btn);
+    box.appendChild(p);
+
+    var hash = hashOf(main, release);
+    if (hash) {
+      box.appendChild(el("p", "small", "SHA-256 of this file:"));
+      var line = el("div");
+      line.appendChild(el("code", "hash", hash));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        var copy = el("button", "copy", "Copy");
+        copy.type = "button";
+        copy.addEventListener("click", function () {
+          navigator.clipboard.writeText(hash).then(function () { copy.textContent = "Copied"; },
+                                                   function () { copy.textContent = "Copy failed"; });
+        });
+        line.appendChild(copy);
+      }
+      box.appendChild(line);
+      box.appendChild(el("p", "small", "To check it, run this in PowerShell in the folder with the zip:"));
+      box.appendChild(el("code", "hash", "Get-FileHash .\\" + main.name + " -Algorithm SHA256"));
+    } else {
+      box.appendChild(el("p", "small", "The SHA-256 is in the release notes (link below)."));
+    }
+    var more = el("p", "small");
+    var notes = safeLink(release.html_url, repo);
+    if (notes) { var n = el("a", "", "Release notes"); n.href = notes; more.appendChild(n); }
+    var sUrl = sources && safeLink(sources.browser_download_url, repo);
+    if (sUrl) {
+      more.appendChild(document.createTextNode(" \u00b7 "));
+      var s = el("a", "", "Source code (zip, " + size(sources.size) + ")");
+      s.href = sUrl;
+      more.appendChild(s);
+    }
+    box.appendChild(more);
+  }
+  function load(card) {
+    var repo = card.getAttribute("data-repo");
+    var box = card.querySelector("[data-download]");
+    fetch("https://api.github.com/repos/" + OWNER + "/" + repo + "/releases?per_page=10",
+          { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (list) {
+        if (!Array.isArray(list)) throw new Error("unexpected answer");
+        var release = null;
+        for (var i = 0; i < list.length && !release; i++) {
+          var r = list[i], assets = r.assets || [];
+          if (!r.draft && assets.some(function (a) { return /\.zip$/i.test(a.name) && !/-sources\.zip$/i.test(a.name); })) release = r;
+        }
+        if (!release) return fallback(box, repo, "The first download is not published yet. Please check back soon.");
+        render(box, repo, release);
+      })
+      .catch(function () {
+        fallback(box, repo, "Could not load the latest version here. You can still get it from GitHub:");
+      });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-repo]"), load);
+})();
+</script>
+</body>
+</html>
