@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Free Windows builds of open-source tools (unofficial)</title>
-<meta name="description" content="Open-source programs that have no official Windows download, packaged to unzip and run: mat2 (metadata cleaner) and ffsubsync (subtitle sync). Unofficial builds.">
+<meta name="description" content="Open-source programs that have no official Windows download, packaged to unzip and run: mat2 (metadata cleaner), ffsubsync (subtitle sync) and ffmpeg-normalize (audio loudness). Unofficial builds.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
 <style>
 :root {
@@ -144,6 +144,39 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
         </p>
       </article>
 
+      <article class="card" data-repo="ffmpeg-normalize-windows">
+        <h2>ffmpeg-normalize <span class="chip">Beta</span></h2>
+        <p class="tag">Make audio and video equally loud</p>
+        <p>Some files too quiet, others too loud? ffmpeg-normalize measures the loudness of audio or video files and adjusts it to a standard level (EBU R128, peak or RMS). Each result is a new file; your originals are never changed.</p>
+        <div class="download" data-download aria-live="polite">
+          <p class="small">Loading the latest version&hellip;</p>
+          <p><a class="btn" href="https://github.com/FrancisOtieno-Hub/ffmpeg-normalize-windows/releases">Go to the downloads on GitHub</a></p>
+        </div>
+        <p><strong>Quick start:</strong> unzip, double-click <code>ffmpeg-normalize-window.exe</code>, drag your audio or video files onto it (or click &ldquo;Add files&hellip;&rdquo;), choose a loudness target and an output format, and click <em>Normalize</em>. Each result is saved next to the original as <code>NAME.normalized.EXT</code>.</p>
+        <details>
+          <summary>What was tested</summary>
+          <div>
+            <p>Every build is tested automatically on Windows: the finished program normalizes synthetic audio and video, and the result is measured with FFmpeg&rsquo;s own loudness meter. The window was tried by hand on a Windows PC with one WhatsApp MP3 and one MP4 (the result measured about &minus;23 LUFS and the video picture was kept).</p>
+            <p>Not tested yet: very long files, files with several audio tracks, and most real-world files.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Good to know</summary>
+          <div>
+            <ul class="tight">
+              <li>It includes a small, trimmed version of FFmpeg. It reads common audio and video formats, but can only <strong>write</strong> WAV, FLAC, AAC, AC-3 and ALAC audio. There is no MP3, Opus or Vorbis output. ReplayGain tags are not supported.</li>
+              <li>Messages about &ldquo;dynamic&rdquo; mode are normal. The window uses a 48000 Hz sample rate unless you change it.</li>
+              <li>Listen to the result before you rely on it.</li>
+            </ul>
+          </div>
+        </details>
+        <p class="links">
+          <a href="https://github.com/slhck/ffmpeg-normalize">Original project</a>
+          <a href="https://github.com/FrancisOtieno-Hub/ffmpeg-normalize-windows">Build recipe</a>
+          <a href="https://github.com/FrancisOtieno-Hub/ffmpeg-normalize-windows/issues">Report a problem</a>
+        </p>
+      </article>
+
     </div>
   </section>
 
@@ -181,7 +214,7 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
 
   <section id="licences" aria-labelledby="licences-h">
     <h2 id="licences-h">Licences and source code</h2>
-    <p>These are free programs. Each keeps its own licence: mat2 is LGPL-3.0-or-later, ffsubsync is MIT, and the downloads contain other open-source parts (such as Python, FFmpeg and libraries) under their own licences. The licence texts are inside each download. Where a licence asks for it, the matching source code is published as the &ldquo;sources&rdquo; file next to each download.</p>
+    <p>These are free programs. Each keeps its own licence: mat2 is LGPL-3.0-or-later, ffsubsync and ffmpeg-normalize are MIT, and the downloads contain other open-source parts (such as Python, FFmpeg and libraries) under their own licences. The licence texts are inside each download. Where a licence asks for it, the matching source code is published as the &ldquo;sources&rdquo; file next to each download.</p>
   </section>
 
   <section id="more" aria-labelledby="more-h">
@@ -192,7 +225,7 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
 
 <footer>
   <div class="wrap">
-    <p>Not affiliated with the mat2, ffsubsync or FFmpeg projects; the names belong to their owners. FFmpeg is a trademark of Fabrice Bellard. These builds are provided without warranty.</p>
+    <p>Not affiliated with the mat2, ffsubsync, ffmpeg-normalize or FFmpeg projects; the names belong to their owners. FFmpeg is a trademark of Fabrice Bellard. These builds are provided without warranty.</p>
     <p>This page has no cookies and no analytics. When you open it, your browser asks GitHub for the latest release information (api.github.com), and the downloads come from GitHub, which can see those requests.</p>
   </div>
 </footer>
