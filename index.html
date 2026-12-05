@@ -369,7 +369,42 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
       window.localStorage.setItem("windows-tools:" + repo, JSON.stringify({ time: Date.now(), release: release }));
     } catch (e) { /* ignore */ }
   }
+  var FEED_MAX_HOURS = 72;                // older than this: do not trust releases.json, ask GitHub instead
+  var feed = null;                        // releases.json is read once and shared by all cards
+  function loadFeed() {
+    if (!feed) {
+      feed = fetch("releases.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function (d) {
+          var age = Date.now() - Date.parse(d.generated);
+          if (!d.repos || typeof d.repos !== "object" || !(age >= 0 && age < FEED_MAX_HOURS * 3600000)) throw new Error("not usable");
+          return d.repos;
+        })
+        .catch(function () { return null; });
+    }
+    return feed;
+  }
+  function pickRelease(list) {            // newest release that has a download zip
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i], assets = r.assets || [];
+      if (!r.draft && assets.some(function (a) { return /\.zip$/i.test(a.name) && !/-sources\.zip$/i.test(a.name); })) return r;
+    }
+    return null;
+  }
   function load(card) {
+    var repo = card.getAttribute("data-repo");
+    var box = card.querySelector("[data-download]");
+    loadFeed().then(function (repos) {
+      if (repos && Array.isArray(repos[repo])) {       // the answer saved on this site (no request to GitHub)
+        var release = pickRelease(repos[repo]);
+        if (!release) return fallback(box, repo, "The first download is not published yet. Please check back soon.");
+        try { render(box, repo, release); cacheWrite(repo, release); return; } catch (e) { /* ask GitHub instead */ }
+      }
+      loadFromGitHub(card);
+    });
+  }
+
+  function loadFromGitHub(card) {
     var repo = card.getAttribute("data-repo");
     var box = card.querySelector("[data-download]");
     var saved = cacheRead(repo);
@@ -383,11 +418,7 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function (list) {
         if (!Array.isArray(list)) throw new Error("unexpected answer");
-        var release = null;
-        for (var i = 0; i < list.length && !release; i++) {
-          var r = list[i], assets = r.assets || [];
-          if (!r.draft && assets.some(function (a) { return /\.zip$/i.test(a.name) && !/-sources\.zip$/i.test(a.name); })) release = r;
-        }
+        var release = pickRelease(list);
         if (!release) return fallback(box, repo, "The first download is not published yet. Please check back soon.");
         cacheWrite(repo, release);
         render(box, repo, release);
