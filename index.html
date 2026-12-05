@@ -356,9 +356,28 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
     }
     box.appendChild(more);
   }
+  var CACHE_MINUTES = 30;                 // GitHub allows only 60 anonymous requests per hour per address
+  function cacheRead(repo) {              // the saved answer for this repo, or null (storage may be blocked)
+    try {
+      var saved = JSON.parse(window.localStorage.getItem("windows-tools:" + repo));
+      if (saved && typeof saved.time === "number" && saved.release && Array.isArray(saved.release.assets)) return saved;
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+  function cacheWrite(repo, release) {
+    try {
+      window.localStorage.setItem("windows-tools:" + repo, JSON.stringify({ time: Date.now(), release: release }));
+    } catch (e) { /* ignore */ }
+  }
   function load(card) {
     var repo = card.getAttribute("data-repo");
     var box = card.querySelector("[data-download]");
+    var saved = cacheRead(repo);
+    function showSaved() {                // true if the saved answer could be shown
+      if (!saved) return false;
+      try { render(box, repo, saved.release); return true; } catch (e) { return false; }
+    }
+    if (saved && Date.now() - saved.time >= 0 && Date.now() - saved.time < CACHE_MINUTES * 60000 && showSaved()) return;
     fetch("https://api.github.com/repos/" + OWNER + "/" + repo + "/releases?per_page=10",
           { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
@@ -370,9 +389,11 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
           if (!r.draft && assets.some(function (a) { return /\.zip$/i.test(a.name) && !/-sources\.zip$/i.test(a.name); })) release = r;
         }
         if (!release) return fallback(box, repo, "The first download is not published yet. Please check back soon.");
+        cacheWrite(repo, release);
         render(box, repo, release);
       })
       .catch(function () {
+        if (showSaved()) return;          // GitHub did not answer: show the last saved answer instead
         fallback(box, repo, "Could not load the latest version here. You can still get it from GitHub:");
       });
   }
