@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Free Windows builds of open-source tools (unofficial)</title>
-<meta name="description" content="Open-source programs that have no official Windows download, packaged to unzip and run: mat2 (metadata cleaner), ffsubsync (subtitle sync) and ffmpeg-normalize (audio loudness). Unofficial builds.">
+<meta name="description" content="Open-source programs that have no official Windows download, packaged to unzip and run: mat2 (metadata cleaner), ffsubsync (subtitle sync), ffmpeg-normalize (audio loudness) and MarkItDown (documents to text). Unofficial builds.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
 <style>
 :root {
@@ -177,6 +177,40 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
         </p>
       </article>
 
+      <article class="card" data-repo="markitdown-windows">
+        <h2>MarkItDown <span class="chip">Beta</span></h2>
+        <p class="tag">Turn documents into plain text</p>
+        <p>MarkItDown converts Word, Excel, PowerPoint and PDF files, web pages and more into Markdown, a simple text format that any text editor can open. Each result is a new file; your originals are never changed.</p>
+        <div class="download" data-download aria-live="polite">
+          <p class="small">Loading the latest version&hellip;</p>
+          <p><a class="btn" href="https://github.com/FrancisOtieno-Hub/markitdown-windows/releases">Go to the downloads on GitHub</a></p>
+        </div>
+        <p><strong>Quick start:</strong> unzip, double-click <code>markitdown-window.exe</code>, drag your documents onto it (or click &ldquo;Add files&hellip;&rdquo;), and click <em>Convert</em>. Each result is saved next to the original, for example <code>report.docx.md</code>. Do not drag files onto <code>markitdown.exe</code>: that is the command-line program for PowerShell.</p>
+        <details>
+          <summary>What was tested</summary>
+          <div>
+            <p>Every build is tested automatically on Windows: the finished program converts synthetic Word, Excel, PowerPoint, PDF, HTML, CSV, JSON, text, XML, ZIP and EPUB files and the result must contain the expected text. The window was also tried by hand on a Windows PC, with test files, for all of those formats, without errors.</p>
+            <p>Not tested yet: real-world documents (large, scanned, password-protected or damaged files) and very long documents.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Good to know</summary>
+          <div>
+            <ul class="tight">
+              <li>Scanned pages and pictures give no text: there is no text recognition. Old <code>.doc</code> and <code>.ppt</code> files are not supported; save them as <code>.docx</code> and <code>.pptx</code> first.</li>
+              <li>Audio, video and YouTube are not included, and neither are the cloud options of MarkItDown.</li>
+              <li>The window works offline. The download is large (about 85&nbsp;MB).</li>
+              <li>Check the result before you rely on it, especially tables and PDFs with several columns.</li>
+            </ul>
+          </div>
+        </details>
+        <p class="links">
+          <a href="https://github.com/microsoft/markitdown">Original project</a>
+          <a href="https://github.com/FrancisOtieno-Hub/markitdown-windows">Build recipe</a>
+          <a href="https://github.com/FrancisOtieno-Hub/markitdown-windows/issues">Report a problem</a>
+        </p>
+      </article>
+
     </div>
   </section>
 
@@ -214,7 +248,7 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
 
   <section id="licences" aria-labelledby="licences-h">
     <h2 id="licences-h">Licences and source code</h2>
-    <p>These are free programs. Each keeps its own licence: mat2 is LGPL-3.0-or-later, ffsubsync and ffmpeg-normalize are MIT, and the downloads contain other open-source parts (such as Python, FFmpeg and libraries) under their own licences. The licence texts are inside each download. Where a licence asks for it, the matching source code is published as the &ldquo;sources&rdquo; file next to each download.</p>
+    <p>These are free programs. Each keeps its own licence: mat2 is LGPL-3.0-or-later, ffsubsync, ffmpeg-normalize and MarkItDown are MIT, and the downloads contain other open-source parts (such as Python, FFmpeg and libraries) under their own licences. The licence texts are inside each download. Where a licence asks for it, the matching source code is published as the &ldquo;sources&rdquo; file next to each download.</p>
   </section>
 
   <section id="more" aria-labelledby="more-h">
@@ -225,7 +259,7 @@ ul.tight, ol.steps { list-style-position: inside; padding-left: 0; margin-left: 
 
 <footer>
   <div class="wrap">
-    <p>Not affiliated with the mat2, ffsubsync, ffmpeg-normalize or FFmpeg projects; the names belong to their owners. FFmpeg is a trademark of Fabrice Bellard. These builds are provided without warranty.</p>
+    <p>Not affiliated with the mat2, ffsubsync, ffmpeg-normalize, MarkItDown or FFmpeg projects; the names belong to their owners. FFmpeg is a trademark of Fabrice Bellard. Microsoft is a trademark of the Microsoft group of companies. These builds are provided without warranty.</p>
     <p>This page has no cookies and no analytics. When you open it, your browser asks GitHub for the latest release information (api.github.com), and the downloads come from GitHub, which can see those requests.</p>
   </div>
 </footer>
